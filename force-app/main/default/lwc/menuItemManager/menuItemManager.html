@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="DineFlow 360 - Menu Item Manager"
+                    icon-name="standard:product">
+        <div class="slds-p-around_medium">
+
+            <template if:true={menuItems.length}>
+                <template for:each={menuItems} for:item="item">
+                    <div key={item.Id} class="slds-box slds-m-bottom_small">
+                        <p><strong>Item:</strong> {item.Name}</p>
+                        <p><strong>Price:</strong> ₹{item.Item_Price__c}</p>
+                        <p><strong>Category:</strong> {item.Item_Category__c}</p>
+                        <p><strong>Preparation Time:</strong> {item.Preparation_Time__c} minutes</p>
+                        <p><strong>Available:</strong> {item.Available__c}</p>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={menuItems.length}>
+                <p>No menu items found.</p>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">
+                    Unable to load menu items.
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

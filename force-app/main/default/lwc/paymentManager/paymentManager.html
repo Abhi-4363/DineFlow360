@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="DineFlow 360 - Payment Manager"
+                    icon-name="standard:payment">
+        <div class="slds-p-around_medium">
+            <template if:true={payments.length}>
+                <template for:each={payments} for:item="payment">
+                    <div key={payment.Id} class="slds-box slds-m-bottom_small">
+                        <p><strong>Payment:</strong> {payment.Name}</p>
+                        <p><strong>Amount:</strong> ₹{payment.Amount_Paid__c}</p>
+                        <p><strong>Method:</strong> {payment.Payment_Method__c}</p>
+                        <p><strong>Status:</strong> {payment.Payment_Status__c}</p>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={payments.length}>
+                <p>No payments found.</p>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">Unable to load payments.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,34 @@
+<template>
+    <lightning-card
+        title="DineFlow 360 - Customer Feedback Manager"
+        icon-name="standard:feedback">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={feedbacks.length}>
+                <template for:each={feedbacks} for:item="feedback">
+                    <div key={feedback.Id}
+                         class="slds-box slds-m-bottom_small">
+
+                        <p><strong>Feedback:</strong> {feedback.Name}</p>
+                        <p><strong>Rating:</strong> {feedback.Rating__c}/5</p>
+                        <p><strong>Comments:</strong> {feedback.Comments__c}</p>
+                        <p><strong>Date:</strong> {feedback.Feedback_Date__c}</p>
+
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={feedbacks.length}>
+                <p>No customer feedback found.</p>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">
+                    Unable to load customer feedback.
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

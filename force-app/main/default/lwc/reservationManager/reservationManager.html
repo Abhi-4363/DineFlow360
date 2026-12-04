@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="DineFlow 360 - Reservation Manager"
+                    icon-name="standard:event">
+        <div class="slds-p-around_medium">
+
+            <template if:true={reservations.length}>
+                <template for:each={reservations} for:item="reservation">
+                    <div key={reservation.Id}
+                         class="slds-box slds-m-bottom_small">
+                        <p><strong>Reservation:</strong> {reservation.Name}</p>
+                        <p><strong>Date & Time:</strong> {reservation.Reservation_Date_Time__c}</p>
+                        <p><strong>Guests:</strong> {reservation.Guest_Count__c}</p>
+                        <p><strong>Status:</strong> {reservation.Reservation_Status__c}</p>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={reservations.length}>
+                <p>No reservations found.</p>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">
+                    Unable to load reservations.
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
